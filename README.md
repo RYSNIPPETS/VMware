@@ -74,5 +74,6 @@ parameterized tools.
 - `ExtendDisk.ps1` takes an absolute `-TargetCapacityGB`. Windows must expose the selected VMDK's backing UUID as its disk serial number.
 - Export permissions again before importing. Restoration verifies the originating vCenter, inventory ID, type, and full path. Legacy permission CSVs lack those fields.
 - `vCenterUtility.ps1` lists its action codes when run without arguments. Supply `-Action` with `-VMName` or `-VMListPath` to run an operation. Standalone domain joins use authenticated WinRM over HTTPS.
+- [vCenterInstall.ps1](vCenter/Install/vCenterInstall.ps1) and [vCenterApplianceInstall.ps1](vCenter/Install/vCenterApplianceInstall.ps1) each contain the full VCSA deployment logic. Download either script and supply the JSON template from your vCenter media. Use `-SkipDeployment` to generate the configuration without running the installer.
 - The VCSA installer deletes its temporary credential file after deployment. An explicit `-OutputPath` or `-SkipDeployment` retains an owner-only file.
 - The license-key scripts apply to pre-9 vSphere environments. vSphere 9 subscription licenses are managed through VCF Operations.
